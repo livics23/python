@@ -1,0 +1,12 @@
+{% extends 'base.html' %} {% block title %}Excluir Dados de Sensor{% endblock %} {% block content %}
+<h2>Excluir Dado de Sensor</h2>
+
+<p>Tem certeza que deseja excluir o registro do sensor
+    <b>{{ object.motor_sensor.sensor.nome }}</b> do motor <b>{{ object.motor_sensor.motor.nome }}</b> com valor <b>{{ object.valor_lido }}</b>?</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Confirmar</button>
+    <a href="{% url 'dadossensor_list' %}" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends 'base.html' %} {% block title %}Lista de Dados de Sensores{% endblock %} {% block content %}
+<h2>Leituras dos Sensores</h2>
+
+<a class="btn btn-primary mb-3" href="{% url 'dadossensor_create' %}">Novo Registro</a>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Motor</th>
+            <th>Sensor</th>
+            <th>Valor Lido</th>
+            <th>Data/Hora</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for dado in dados_sensores %}
+        <tr>
+            <td>{{ dado.motor_sensor.motor.nome }}</td>
+            <td>{{ dado.motor_sensor.sensor.nome }}</td>
+            <td>{{ dado.valor_lido }}</td>
+            <td>{{ dado.data_hora|date:"d/m/Y H:i" }}</td>
+            <td>
+                <a class="btn btn-sm btn-warning" href="{% url 'dadossensor_update' dado.pk %}">Editar</a>
+                <a class="btn btn-sm btn-danger" href="{% url 'dadossensor_delete' dado.pk %}">Excluir</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% if not dados_sensores %}
+<p class="text-muted">Nenhum dado registrado ainda.</p>
+{% endif %} {% endblock %}

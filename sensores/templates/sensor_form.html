@@ -1,0 +1,10 @@
+{% extends 'base.html' %} {% block title %}Cadastro de Sensor{% endblock %} {% block content %}
+<h2>Cadastro de Sensor</h2>
+
+<form method="post">
+    {% csrf_token %} {{ form.as_p }}
+    <button type="submit">Salvar</button>
+</form>
+
+<br>
+<a href="{% url 'sensor_list' %}" class="button">Voltar</a> {% endblock %}

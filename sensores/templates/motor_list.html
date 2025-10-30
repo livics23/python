@@ -1,0 +1,28 @@
+{% extends 'base.html' %} {% block title %}Lista de Motores{% endblock %} {% block content %}
+<h2>Lista de Motores</h2>
+<a class="btn btn-primary mb-3" href="{% url 'motor_create' %}">Novo Motor</a>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Nome</th>
+            <th>Potência</th>
+            <th>Fabricante</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for motor in motores %}
+        <tr>
+            <td>{{ motor.nome }}</td>
+            <td>{{ motor.potencia }}</td>
+            <td>{{ motor.fabricante }}</td>
+            <td>
+                <a class="btn btn-sm btn-warning" href="{% url 'motor_update' motor.pk %}">Editar</a>
+                <a class="btn btn-sm btn-danger" href="{% url 'motor_delete' motor.pk %}">Excluir</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

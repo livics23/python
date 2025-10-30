@@ -1,0 +1,12 @@
+{% extends 'base.html' %} {% block title %}Excluir Associação{% endblock %} {% block content %}
+<h2>Excluir Associação Motor-Sensor</h2>
+
+<p>Tem certeza que deseja excluir a associação entre o motor
+    <b>{{ object.motor.nome }}</b> e o sensor <b>{{ object.sensor.nome }}</b>?</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Confirmar</button>
+    <a href="{% url 'motorsensor_list' %}" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}

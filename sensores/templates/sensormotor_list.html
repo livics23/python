@@ -1,0 +1,32 @@
+{% extends 'base.html' %} {% block title %}Lista de Motores e Sensores{% endblock %} {% block content %}
+<h2>Associações Motor-Sensor</h2>
+
+<a class="btn btn-primary mb-3" href="{% url 'motorsensor_create' %}">Nova Associação</a>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Motor</th>
+            <th>Sensor</th>
+            <th>Data de Instalação</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in motores_sensores %}
+        <tr>
+            <td>{{ item.motor.nome }}</td>
+            <td>{{ item.sensor.nome }}</td>
+            <td>{{ item.data_instalacao|date:"d/m/Y" }}</td>
+            <td>
+                <a class="btn btn-sm btn-warning" href="{% url 'motorsensor_update' item.pk %}">Editar</a>
+                <a class="btn btn-sm btn-danger" href="{% url 'motorsensor_delete' item.pk %}">Excluir</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% if not motores_sensores %}
+<p class="text-muted">Nenhuma associação encontrada.</p>
+{% endif %} {% endblock %}
